@@ -5,46 +5,85 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <p>All 15 publications are Scopus-indexed and available online.</p>
-  <div class="stats">
-    <div><b>15</b><span>Total publications</span></div>
-    <div><b>5</b><span>Journal articles</span></div>
-    <div><b>10</b><span>Conference papers</span></div>
-    <div><b>2</b><span>Active research</span></div>
+{% include base_path %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign n_journal = 0 %}{% assign n_conf = 0 %}
+{% for p in pubs %}{% if p.category == "manuscripts" %}{% assign n_journal = n_journal | plus: 1 %}{% elsif p.category == "conferences" %}{% assign n_conf = n_conf | plus: 1 %}{% endif %}{% endfor %}
+
+<div class="pub-hero">
+  <p class="pub-hero__lead">Research in deep learning, computer vision and smart agriculture. All publications are Scopus-indexed and available online.</p>
+  <div class="stats pub-stats">
+    <div><b data-count="15">15</b><span>Total publications</span></div>
+    <div><b data-count="5">5</b><span>Journal articles</span></div>
+    <div><b data-count="10">10</b><span>Conference papers</span></div>
+    <div><b data-count="2">2</b><span>Active research</span></div>
   </div>
   <div class="profile-links">
-    <a href="{{site.author.googlescholar}}">Google Scholar</a>
-    <a href="{{site.author.researchgate}}">ResearchGate</a>
-    <a href="https://www.scopus.com/authid/detail.uri?authorId=59135757800">Scopus</a>
-    <a href="https://www.webofscience.com/wos/author/record/OFM-5524-2025">Web of Science</a>
-    <a href="https://ieeexplore.ieee.org/author/310798864651620">IEEE Xplore</a>
+    {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Google Scholar</a>{% endif %}
+    {% if site.author.researchgate %}<a href="{{ site.author.researchgate }}" target="_blank" rel="noopener"><i class="fab fa-researchgate"></i> ResearchGate</a>{% endif %}
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=59135757800" target="_blank" rel="noopener"><i class="ai ai-scopus"></i> Scopus</a>
+    <a href="https://www.webofscience.com/wos/author/record/OFM-5524-2025" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Web of Science</a>
+    <a href="https://ieeexplore.ieee.org/author/310798864651620" target="_blank" rel="noopener"><i class="fas fa-bolt"></i> IEEE Xplore</a>
   </div>
+</div>
 
-{% endif %}
+<div class="pub-toolbar" role="search">
+  <div class="pub-search">
+    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="pub-q" placeholder="Search title, venue, co-author…" aria-label="Search publications" autocomplete="off">
+  </div>
+  <div class="pub-filters" role="tablist" aria-label="Filter by type">
+    <button type="button" class="pub-filter is-active" data-filter="all" aria-pressed="true">All <span>{{ pubs.size }}</span></button>
+    <button type="button" class="pub-filter" data-filter="manuscripts" aria-pressed="false">Journal <span>{{ n_journal }}</span></button>
+    <button type="button" class="pub-filter" data-filter="conferences" aria-pressed="false">Conference <span>{{ n_conf }}</span></button>
+  </div>
+  <label class="pub-sort">
+    <span class="screen-reader-text">Sort</span>
+    <select id="pub-sort" aria-label="Sort publications">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+    </select>
+  </label>
+</div>
 
-{% include base_path %}
+<p class="pub-count" id="pub-count" aria-live="polite"></p>
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2>
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+<div class="pub-list" id="pub-list">
+{% for post in pubs %}
+  {% assign year = post.date | date: "%Y" %}
+  {% if post.category == "manuscripts" %}{% assign type_label = "Journal" %}{% else %}{% assign type_label = "Conference" %}{% endif %}
+  <article class="pub-card pub-card--{{ post.category }}" data-type="{{ post.category }}" data-year="{{ year }}" data-date="{{ post.date | date: '%Y%m%d' }}">
+    <div class="pub-card__meta">
+      <span class="pub-badge pub-badge--{{ post.category }}">{{ type_label }}</span>
+      <span class="pub-badge pub-badge--year">{{ year }}</span>
+      <span class="pub-badge pub-badge--rank" data-venue="{{ post.venue | escape }}" hidden></span>
+    </div>
+    <h3 class="pub-card__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title | strip }}</a></h3>
+    {% if post.venue %}<p class="pub-card__venue"><i class="fas fa-book-open" aria-hidden="true"></i> {{ post.venue }}</p>{% endif %}
+    {% if post.citation %}<p class="pub-card__authors">{{ post.citation | split: '"' | first | split: '“' | first | strip | remove_last: ',' }}</p>{% endif %}
 
+    <details class="pub-card__abstract">
+      <summary>Abstract</summary>
+      <div>{{ post.content | strip_html | strip }}</div>
+    </details>
 
+    <div class="pub-card__actions">
+      {% if post.paperurl %}<a class="pub-act pub-act--main" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Paper</a>{% endif %}
+      {% if post.slidesurl %}<a class="pub-act" href="{{ post.slidesurl }}" target="_blank" rel="noopener"><i class="fas fa-person-chalkboard" aria-hidden="true"></i> Slides</a>{% endif %}
+      {% if post.citation %}<button type="button" class="pub-act pub-cite" data-cite="{{ post.citation | escape }}"><i class="fas fa-quote-left" aria-hidden="true"></i> <span>Cite</span></button>{% endif %}
+      <a class="pub-act" href="{{ base_path }}{{ post.url }}"><i class="fas fa-arrow-right" aria-hidden="true"></i> Details</a>
+    </div>
+  </article>
+{% endfor %}
+</div>
+
+<div class="pub-empty" id="pub-empty" hidden>
+  <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+  <p>No publications match your search.</p>
+  <button type="button" class="pub-act" id="pub-reset">Clear filters</button>
+</div>
+
+<div class="pub-toast" id="pub-toast" role="status" aria-live="polite"></div>
+
+<script src="{{ base_path }}/assets/js/publications.js" defer></script>
 
