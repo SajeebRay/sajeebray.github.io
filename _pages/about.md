@@ -11,6 +11,7 @@ redirect_from:
 <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/publications/';">View Publications</button> <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/projects/';">View Projects</button> <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/portfolio/';">View Portfolio</button>
 <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/files/CV-SK-Ray.pdf';">Download CV</button>
 <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/portfolio/Std_year/';">Student of the Year - 2025</button>
+<button class = "btn btn--cvguide" onclick="window.open('https://skrcvguide.github.io/', '_blank');"><i class="fas fa-file-lines icon-pad-right" aria-hidden="true"></i>SKR CV Guide — Book a CV Consultation</button>
 
 
 Experience
