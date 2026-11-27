@@ -20,7 +20,15 @@
     else if (/preprint/i.test(v)) { b.textContent = 'Preprint'; b.className += ' pub-badge--pre'; b.hidden = false; }
     /* highlight the site owner's name in the author line */
     var a = c.querySelector('.pub-card__authors');
-    if (a) a.innerHTML = a.innerHTML.replace(/[\s,]+$/, '').replace(/(Sajeeb Kumar Ray|S\.\s?K\.\s?Ray|SK Ray)/g, '<mark>$1</mark>');
+    if (a) {
+      var txt = a.textContent;
+      var title = (c.querySelector('.pub-card__title').textContent || '').trim().toLowerCase().slice(0, 24);
+      var cut = title ? txt.toLowerCase().indexOf(title) : -1;
+      if (cut > 0) txt = txt.slice(0, cut);
+      txt = txt.replace(/[\s,]+$/, '');
+      a.textContent = txt;
+      a.innerHTML = a.innerHTML.replace(/(Sajeeb Kumar Ray|S\.\s?K\.\s?Ray|SK Ray)/g, '<mark>$1</mark>');
+    }
     c.setAttribute('data-text', c.textContent.toLowerCase().replace(/\s+/g, ' '));
   });
 
