@@ -60,7 +60,7 @@ author_profile: true
     </div>
     <h3 class="pub-card__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title | strip }}</a></h3>
     {% if post.venue %}<p class="pub-card__venue"><i class="fas fa-book-open" aria-hidden="true"></i> {{ post.venue }}</p>{% endif %}
-    {% if post.citation %}<p class="pub-card__authors">{{ post.citation | split: '"' | first | split: '“' | first | strip | remove_last: ',' }}</p>{% endif %}
+    {% if post.citation %}<p class="pub-card__authors">{{ post.citation | split: '"' | first | split: '“' | first | strip }}</p>{% endif %}
 
     <details class="pub-card__abstract">
       <summary>Abstract</summary>
