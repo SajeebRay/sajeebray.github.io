@@ -7,61 +7,64 @@ redirect_from:
   - /about.html
 ---
 
-<div align="justify"> AI researcher with 3+ years of experience in Deep Learning, Machine Learning, and Computer Vision, focusing on Image Processing and Smart Agriculture. Currently pursuing a Master's by Research degree in Computer Science and Engineering at the University of Yamanashi, Japan, under the prestigious Japanese Government MEXT Scholarship. Graduated first in his class with a B.Sc. in Information and Communication Engineering from Pabna University of Science and Technology. Strong background in competitive programming, with high rankings on Codeforces and CodeChef.<br></div>
-<button class = "btn" onclick="window.location.href='https://sajeebray.github.io/publications/';">View Publications</button> <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/projects/';">View Projects</button> <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/portfolio/';">View Portfolio</button>
-<button class = "btn" onclick="window.location.href='https://sajeebray.github.io/files/CV-SK-Ray.pdf';">Download CV</button>
-<button class = "btn" onclick="window.location.href='https://sajeebray.github.io/portfolio/Std_year/';">Student of the Year - 2025</button>
-<button class = "btn btn--cvguide" onclick="window.open('https://skrcvguide.github.io/', '_blank');"><i class="fas fa-file-lines icon-pad-right" aria-hidden="true"></i>SKR CV Guide — Book a CV Consultation</button>
+AI researcher with 3+ years of experience in Deep Learning, Machine Learning, and Computer Vision, focusing on Image Processing and Smart Agriculture. Currently pursuing a Master's by Research degree in Computer Science and Engineering at the University of Yamanashi, Japan, under the prestigious Japanese Government MEXT Scholarship. Graduated first in his class with a B.Sc. in Information and Communication Engineering from Pabna University of Science and Technology. Strong background in competitive programming, with high rankings on Codeforces and CodeChef.
 
+<div class="cta-row">
+  <a class="btn btn--primary" href="/publications/">View Publications</a>
+  <a class="btn" href="/projects/">View Projects</a>
+  <a class="btn" href="/portfolio/">View Portfolio</a>
+  <a class="btn" href="/files/CV-SK-Ray.pdf">Download CV</a>
+  <a class="btn" href="/portfolio/Std_year/">Student of the Year – 2025</a>
+  <a class="btn btn--cvguide" href="https://skrcvguide.github.io/" target="_blank" rel="noopener"><i class="fas fa-file-lines icon-pad-right" aria-hidden="true"></i>SKR CV Guide — Book a CV Consultation</a>
+</div>
 
-Experience
------
-- **International Research Student**
-  - Department of Computer Science and Engineering
-  - University of Yamanashi
-  - Government Scholar (Japan)
-  - Oct 2026 – Present*
+## Experience
 
-- **Former Lecturer**
-  - Department of Computer Science and Engineering
-  - Varendra University · Full-time  
-  - Feb 2026 – Sep 2026
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">International Research Student</span><span class="tl-date">Oct 2026 – Present</span></div>
+    <div class="tl-org">Department of Computer Science and Engineering, University of Yamanashi</div>
+    <div class="tl-note">Japanese Government (MEXT) Scholar</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">Lecturer</span><span class="tl-date">Feb 2026 – Sep 2026</span></div>
+    <div class="tl-org">Department of Computer Science and Engineering, Varendra University · Full-time</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">International Editorial Board Member</span><span class="tl-date">Jun 2025 – Present</span></div>
+    <div class="tl-org">Journal of Applied Science, Engineering, Technology, and Education [Q4; CS: 1.5] <a class="pub-link" href="https://ascijournal.eu/index.php/asci">Journal website</a></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">Researcher</span><span class="tl-date">Oct 2024 – Jan 2026</span></div>
+    <div class="tl-org">BioRAIN Lab · Part-time</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">Research Assistant</span><span class="tl-date">May 2024 – Jun 2025</span></div>
+    <div class="tl-org">Dept. of ICE, Pabna University of Science and Technology</div>
+  </div>
+</div>
 
-- **International Editorial Board Member**,  
-  - Journal of Applied Science, Engineering, Technology, and Education [Q4; CS: 1.5]
-  - Jun 2025 – Present* <button class = "btn" onclick="window.location.href='https://ascijournal.eu/index.php/asci';">Journal Website</button>
- 
-- **Former Researcher**, 
-  - BioRAIN Lab · Part-time  
-  - Oct 2024 – Jan 2026
+## Education
 
-- **Research Assistant**, 
-  - Dept. of ICE, Pabna University of Science and Technology 
-  - May 2024 – Jun 2025
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">B.Sc. (Engineering) in Information and Communication Engineering</span></div>
+    <div class="tl-org">Pabna University of Science and Technology, Bangladesh</div>
+    <div class="tl-note">CGPA 3.91 / 4.00 (Honours; First Position) · Dean's List · Prime Minister’s Gold Medal 2025 Nominee</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">Higher Secondary School Certificate</span><span class="tl-date">2019</span></div>
+    <div class="tl-org">Collectorate School and College Rangpur (CSCR), Rangpur</div>
+    <div class="tl-note">GPA 5.00 / 5.00</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-head"><span class="tl-role">Secondary School Certificate</span><span class="tl-date">2017</span></div>
+    <div class="tl-org">Jaldhaka Government Model Pilot High School (JGMPHS), Jaldhaka</div>
+    <div class="tl-note">GPA 5.00 / 5.00</div>
+  </div>
+</div>
 
-
-Academic
------
-
-1. **B.Sc. (Engineering) in ICE**
- · Dept. of Information and Communication Engineering, Pabna University of Science and Technology, Bangladesh.
-- *CGPA: 3.91 out of 4.00 (Honours; First Position)*
-- *Dean's List*
-- *Prime Minister’s Gold Medal 2025 Nominee*
-
-1. **Higher Secondary School Certificate**
- · Collectorate School and College Rangpur (CSCR), Rangpur  · 2019
-- *GPA: 5.00 out of 5.00*
-
-1. **Secondary School Certificate**
- · Jaldhaka Government Model Pilot High School (JGMPHS), Jaldhaka  · 2017
-- *GPA: 5.00 out of 5.00*
-
-
-
-
-
-<h2> Short Biography </h2>
+## Short Biography
 
 Sajeeb Kumar Ray is a Bangladeshi AI researcher specializing in **Deep Learning, Machine Learning, and Computer Vision**. He has over three years of research experience in image transformation, classification, segmentation, registration, and Explainable Artificial Intelligence (XAI). He is currently pursuing his Master's degree in Computer Science and Engineering at the **University of Yamanashi, Japan**, as an International Research Student under the prestigious **Japanese Government MEXT Scholarship**. His current research focuses on **3D Reconstruction for Smart Agriculture**.
 
@@ -69,19 +72,10 @@ He completed his **Bachelor of Science in Engineering (B.Sc. Eng.) with Honours 
 
 Sajeeb previously served as a **Lecturer** in the Department of **Computer Science and Engineering** at **Varendra University (VU), Bangladesh**. During his tenure, he taught **Digital Image Processing**, mentored students through the **Varendra University Programming Club (VUPC)**, and contributed to AI and Computer Vision research activities.
 
----
 
 ## Research Interests
 
-- Computer Vision  
-- Image Processing  
-- Deep Learning  
-- Multimodal Learning  
-- Trustworthy AI  
-- Explainable AI (XAI)  
-- Medical Image Analysis   
-
----
+<div class="chips"><span>Computer Vision</span><span>Image Processing</span><span>Deep Learning</span><span>Multimodal Learning</span><span>Trustworthy AI</span><span>Explainable AI (XAI)</span><span>Medical Image Analysis</span></div>
 
 ## Research Contributions
 
@@ -101,17 +95,16 @@ Key contributions include:
 - Statistical *t*-test analysis  
 - Grad-CAM visualizations for explainability  
 
-The model demonstrated strong performance and interpretability for multi-class brain tumor classification using MRI images <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/publication/J4-RVitFusionNet';">(view publication)</button>.
+The model demonstrated strong performance and interpretability for multi-class brain tumor classification using MRI images <a class="pub-link" href="/publication/J4-RVitFusionNet">View publication</a>.
 
 He also contributed to medical image segmentation research through **XR-U-Net** for X-ray image segmentation.
 
----
 
 ### Agriculture AI
 
-Sajeeb developed a **Dual-Head CNN (DH-CNN)** architecture for simultaneous plant species classification and disease identification. The work was published in the **Journal of Agriculture and Food Research (Elsevier, Q1)** and demonstrated strong performance for automated plant health monitoring <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/publication/J3-PHM_LCDI';">(view publication)</button>.
+Sajeeb developed a **Dual-Head CNN (DH-CNN)** architecture for simultaneous plant species classification and disease identification. The work was published in the **Journal of Agriculture and Food Research (Elsevier, Q1)** and demonstrated strong performance for automated plant health monitoring <a class="pub-link" href="/publication/J3-PHM_LCDI">View publication</a>.
 
-He also proposed a **Multi-Task Learning CNN (MTL-CNN)** framework for fruit and vegetable freshness detection and classification <button class = "btn" onclick="window.location.href='https://sajeebray.github.io/publication/J2-FDFV';">(view publication)</button>.
+He also proposed a **Multi-Task Learning CNN (MTL-CNN)** framework for fruit and vegetable freshness detection and classification <a class="pub-link" href="/publication/J2-FDFV">View publication</a>.
 
 His recent agricultural AI research explores **hybrid CNN–Vision Transformer (ViT)** architectures with:
 - Cross-attention-based feature fusion  
@@ -124,7 +117,6 @@ He initiated a **mango fruit disease recognition project**, leading the first sy
 - Automated agricultural diagnosis pipelines  
 
 
----
 
 ## Technical and Programming Background
 
@@ -139,7 +131,6 @@ He is also an active competitive programmer with:
 - **4-Star** on CodeChef  
 - **Gold Badge** on HackerRank  
 
----
 
 ## Leadership and Organizational Activities
 
@@ -157,7 +148,6 @@ He contributed to organizing:
 - 1st ICE Alumni Reunion  
 - ICE Fiesta – 2025  
 
----
 
 ## Awards and Achievements
 
@@ -167,7 +157,6 @@ He contributed to organizing:
 - Finalist – Disaster Hackathon 2.0  
 - Champion – Innovation Showcasing 2024  
 
----
 
 ## Research Vision
 

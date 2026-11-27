@@ -1,114 +1,438 @@
 /* ==========================================================================
-   LIGHT THEME — soft, airy colors layered over the base theme
+   LIGHT PROFESSIONAL THEME
+   Plain CSS (valid SCSS) layered over the base theme.
+   Palette: ink #0f2a44 · text #334155 · muted #64748b · accent #2f6fae
+            surface #ffffff · page #f5f8fc · line #e3eaf2
    ========================================================================== */
 
-body {
-  background-color: $background-color;
+/* ---------- Base typography ---------- */
+html {
+  font-size: 16px;
 }
 
+body {
+  background-color: #f5f8fc;
+  color: #334155;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.page__title, .author__name, .masthead {
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f2a44;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: #2f6fae;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #1f4f80;
+  text-decoration: underline;
+}
+
+/* Justified text leaves uneven gaps in a narrow column */
+.page__content [align="justify"],
+.archive [align="justify"] {
+  text-align: left;
+}
+
+/* ---------- Top navigation ---------- */
 .masthead {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid $border-color;
-  box-shadow: 0 1px 6px rgba(106, 159, 212, 0.08);
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e3eaf2;
+  box-shadow: 0 1px 8px rgba(15, 42, 68, 0.04);
 }
 
 .greedy-nav {
   background: transparent;
+}
 
-  a {
-    color: #4a6a8a;
+.greedy-nav a {
+  color: #475569;
+  font-weight: 500;
+}
 
-    &:hover {
-      color: #2f78b7;
-    }
-  }
+.greedy-nav a:hover {
+  color: #2f6fae;
+  text-decoration: none;
+}
 
-  button {
-    background-color: #e6f0fa;
-    color: #2f6497;
-  }
+.greedy-nav .masthead__menu-item--lg a {
+  color: #0f2a44;
+  font-weight: 700;
+}
 
-  .visible-links a:before {
-    background: #9cc3ea;
-  }
+.greedy-nav .visible-links a:before {
+  background: #2f6fae;
+}
 
-  .hidden-links {
-    background: #fff;
-    border-color: $border-color;
+.greedy-nav button {
+  background-color: #eaf2fb;
+  color: #2f6fae;
+  border-radius: 8px;
+}
 
-    a:hover {
-      color: #2f78b7;
-      background: #eef5fc;
-    }
+.greedy-nav .hidden-links {
+  background: #fff;
+  border-color: #e3eaf2;
+}
+
+.greedy-nav .hidden-links a:hover {
+  color: #2f6fae;
+  background: #f1f6fc;
+}
+
+/* ---------- Main content card ---------- */
+.page__inner-wrap,
+.archive {
+  background: #ffffff;
+  border: 1px solid #e3eaf2;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 42, 68, 0.04), 0 8px 24px rgba(15, 42, 68, 0.04);
+  padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 925px) {
+  .page__inner-wrap,
+  .archive {
+    padding: 2.25rem 2.5rem;
   }
 }
 
-/* soft tinted buttons */
+.page__title {
+  margin-top: 0;
+  font-size: 2em;
+  font-weight: 800;
+}
+
+.page__content {
+  font-size: 1.02em;
+  line-height: 1.75;
+}
+
+.page__content h2,
+.archive h2:not(.archive__item-title) {
+  margin-top: 2.25em;
+  padding-bottom: 0.45em;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #0f2a44;
+  border-bottom: 1px solid #e3eaf2;
+}
+
+.page__content h2:before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 0.95em;
+  margin-right: 0.55em;
+  vertical-align: -0.1em;
+  background: #2f6fae;
+  border-radius: 2px;
+}
+
+.page__content h3 {
+  margin-top: 1.6em;
+  font-size: 1.08em;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.page__content hr,
+.archive > hr {
+  display: none;
+}
+
+.page__content li {
+  margin-bottom: 0.2em;
+}
+
+/* ---------- Buttons ---------- */
 .btn {
-  color: #2f6497 !important;
-  background-color: #e6f0fa;
-  border: 1px solid #cfe1f4 !important;
-  border-radius: 999px;
-  padding: 0.5em 1.1em;
-  transition: $global-transition;
-
-  &:hover {
-    background-color: #d4e6f8;
-    color: #1f4f7d !important;
-  }
+  color: #2f6fae !important;
+  background-color: #eef5fc;
+  border: 1px solid #cfe0f2 !important;
+  border-radius: 8px;
+  padding: 0.6em 1.15em;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.01em;
+  transition: all 0.15s ease-in-out;
 }
 
-/* highlighted button for the SKR CV Guide link */
-.btn--cvguide {
-  color: #1f7a54 !important;
-  background-color: #e4f6ec;
-  border: 1px solid #bfe6d1 !important;
+.btn:hover {
+  background-color: #dfeefb;
+  color: #1f4f80 !important;
+  text-decoration: none;
+}
 
-  &:hover {
-    background-color: #d0efde;
-    color: #165c3f !important;
-  }
+.btn--primary {
+  color: #fff !important;
+  background-color: #2f6fae;
+  border-color: #2f6fae !important;
+}
+
+.btn--primary:hover {
+  color: #fff !important;
+  background-color: #275d93;
+}
+
+.btn--cvguide {
+  color: #17694a !important;
+  background-color: #e6f6ee;
+  border: 1px solid #bfe6d1 !important;
+}
+
+.btn--cvguide:hover {
+  color: #10533a !important;
+  background-color: #d3efe1;
 }
 
 .btn--inverse {
-  color: #4a6a8a !important;
+  color: #475569 !important;
   background-color: #fff;
-  border: 1px solid $border-color !important;
-
-  &:hover {
-    color: #2f6497 !important;
-    background-color: #e6f0fa;
-  }
+  border: 1px solid #e3eaf2 !important;
 }
 
-/* sidebar profile */
-.author__avatar img {
-  border: 3px solid #fff;
-  box-shadow: 0 2px 10px rgba(106, 159, 212, 0.25);
+.btn--inverse:hover {
+  color: #2f6fae !important;
+  background-color: #eef5fc;
 }
 
-/* section headings get a soft accent underline */
-.page__content h2 {
-  color: #2f5577;
-  border-bottom: 2px solid #dbe8f5;
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 1.25em 0 0.5em;
 }
 
-a {
-  color: $link-color;
-
-  &:hover {
-    color: $link-color-hover;
-  }
+.cta-row .btn {
+  margin: 0;
 }
 
-/* footer */
-.page__footer {
-  background-color: #eef4fa;
-  border-top: 1px solid $border-color;
-  color: #6b7f93;
+/* small inline link, e.g. "View publication" */
+.pub-link {
+  display: inline-block;
+  margin-left: 0.25em;
+  padding: 0.05em 0.6em;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #2f6fae;
+  background: #eef5fc;
+  border: 1px solid #cfe0f2;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
-/* list archive cards (publications, talks, portfolio) */
+.pub-link:hover {
+  background: #dfeefb;
+  text-decoration: none;
+}
+
+/* ---------- Experience / education timeline ---------- */
+.timeline {
+  position: relative;
+  margin: 1.25em 0 0.5em;
+  padding-left: 1.4em;
+  border-left: 2px solid #e3eaf2;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 1.35em;
+}
+
+.tl-item:last-child {
+  margin-bottom: 0.25em;
+}
+
+.tl-item:before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4em - 7px);
+  top: 0.45em;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 3px solid #2f6fae;
+  border-radius: 50%;
+}
+
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.15em 1em;
+}
+
+.tl-role {
+  font-weight: 700;
+  color: #0f2a44;
+}
+
+.tl-date {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.tl-org {
+  color: #475569;
+  font-size: 0.95em;
+}
+
+.tl-note {
+  margin-top: 0.2em;
+  font-size: 0.9em;
+  color: #64748b;
+}
+
+/* ---------- Tag chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 1em 0;
+}
+
+.chips span {
+  padding: 0.3em 0.85em;
+  font-size: 0.88em;
+  font-weight: 500;
+  color: #1e3a5f;
+  background: #f1f6fc;
+  border: 1px solid #dbe7f4;
+  border-radius: 999px;
+}
+
+/* ---------- Publication stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75em;
+  margin: 1em 0 1.25em;
+}
+
+.stats div {
+  padding: 0.9em 1em;
+  background: #f5f8fc;
+  border: 1px solid #e3eaf2;
+  border-radius: 10px;
+}
+
+.stats b {
+  display: block;
+  font-size: 1.6em;
+  line-height: 1.2;
+  color: #0f2a44;
+}
+
+.stats span {
+  font-size: 0.85em;
+  color: #64748b;
+}
+
+.profile-links a {
+  display: inline-block;
+  margin: 0 0.35em 0.4em 0;
+  padding: 0.25em 0.8em;
+  font-size: 0.88em;
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid #dbe7f4;
+  border-radius: 999px;
+}
+
+.profile-links a:hover {
+  background: #eef5fc;
+  text-decoration: none;
+}
+
+/* ---------- Publication / talk / portfolio lists ---------- */
+.list__item .archive__item {
+  padding: 1.1em 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.archive__item-title {
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .archive__item-title a {
-  color: #2f5577;
+  color: #0f2a44;
+}
+
+.archive__item-title a:hover {
+  color: #2f6fae;
+}
+
+.archive__item-excerpt,
+.archive__item p {
+  color: #475569;
+  font-size: 0.95em;
+}
+
+/* ---------- Sidebar profile ---------- */
+.author__avatar img {
+  border: 4px solid #fff;
+  box-shadow: 0 4px 16px rgba(15, 42, 68, 0.12);
+}
+
+.author__name {
+  font-weight: 800;
+}
+
+.author__bio {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.author__urls li {
+  color: #475569;
+}
+
+.author__urls a {
+  color: #334155;
+}
+
+.author__urls a:hover {
+  color: #2f6fae;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+.page__footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e3eaf2;
+  color: #64748b;
+}
+
+/* links styled as buttons/pills never get the content-link underline */
+.page__content a.btn,
+.page__content a.pub-link,
+.archive a.btn,
+.profile-links a {
+  text-decoration: none;
+}
+
+/* list entries use the full card width (no empty right-sidebar gutter) */
+.list__item {
+  padding-right: 0 !important;
+}
+
+.archive__item-title a {
+  text-decoration: none;
+}
+
+.archive__item-title a:hover {
+  text-decoration: underline;
 }

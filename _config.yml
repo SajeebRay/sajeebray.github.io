@@ -8,9 +8,9 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Academic Homepage"
+title                    : "Sajeeb Kumar Ray"
 title_separator          : "-"
-name                     : &name "Sajee Kumar Ray"
+name                     : &name "Sajeeb Kumar Ray"
 description              : &description "Researcher"
 url                      : https://sajeebray.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"

@@ -6,15 +6,19 @@ author_profile: true
 ---
 
 {% if site.author.googlescholar %}
-  <span>All publications are Scopus-Indexed</span>
-  <H3>Total Publications: 15 (Journal 5; Conference 10) </H3>
-  <H3>Available Online: 15 </H3>
-  <span>Active Research: 2 </span>
-  <div class="wordwrap">Find my articles on: <a href="{{site.author.googlescholar}}">Google Scholar</a>
-  <a href="{{site.author.researchgate}}">ResearchGate</a>
-  <a href="https://www.scopus.com/authid/detail.uri?authorId=59135757800">Scopus</a>
-  <a href="https://www.webofscience.com/wos/author/record/OFM-5524-2025">Web of Science</a>
-  <a href="https://ieeexplore.ieee.org/author/310798864651620">IEEE Xplore</a>.
+  <p>All 15 publications are Scopus-indexed and available online.</p>
+  <div class="stats">
+    <div><b>15</b><span>Total publications</span></div>
+    <div><b>5</b><span>Journal articles</span></div>
+    <div><b>10</b><span>Conference papers</span></div>
+    <div><b>2</b><span>Active research</span></div>
+  </div>
+  <div class="profile-links">
+    <a href="{{site.author.googlescholar}}">Google Scholar</a>
+    <a href="{{site.author.researchgate}}">ResearchGate</a>
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=59135757800">Scopus</a>
+    <a href="https://www.webofscience.com/wos/author/record/OFM-5524-2025">Web of Science</a>
+    <a href="https://ieeexplore.ieee.org/author/310798864651620">IEEE Xplore</a>
   </div>
 
 {% endif %}
@@ -30,7 +34,7 @@ author_profile: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
+        <h2>{{ category[1].title }}</h2>
         {% assign title_shown = true %}
       {% endunless %}
       {% include archive-single.html %}
